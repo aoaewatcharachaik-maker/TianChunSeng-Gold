@@ -1,0 +1,196 @@
+/* ======================================================
+   GLOBAL (ใช้ร่วมกันจริง ๆ เท่านั้น)
+   ====================================================== */
+:root{
+  --font-main: 'Opun-Bold', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ======================================================
+   FACEBOOK LAYOUT (1080 x 1080)
+   ====================================================== */
+html[data-layout="facebook"]{
+  /* canvas */
+  --page-w: 1080px;
+  --page-h: 1080px;
+  --bg-img: url("../img/AW-Facebook.jpg");
+
+  /* as of */
+  --y-asof: 335px;
+  --asof-gap: 20px;
+  --asof-font-size: 34px;
+
+  /* price positions */
+  --x-buy: 305px;
+  --x-sell: 780px;
+  --y-row1: 602px;
+  --y-row2: 775px;
+
+  /* delta */
+  --y-delta: 880px;
+  --x-delta: 160px; 
+}
+
+/* ======================================================
+   WEB LAYOUT (1080 x 1920)
+   ====================================================== */
+html[data-layout="web"]{
+  /* canvas */
+  --page-w: 1080px;
+  --page-h: 1920px;
+  --bg-img: url("../img/AW-Web.jpg");
+
+  /* as of */
+  --y-asof: 505px;
+  --asof-gap: 22px;
+  --asof-font-size: 46px;
+
+  /* price positions */
+  --x-buy: 305px;
+  --x-sell: 780px;
+  --y-row1: 970px;
+  --y-row2: 1205px;
+
+  /* delta */
+  --y-delta: 1405px;
+  --x-delta: 150px;
+}
+
+/* ======================================================
+   HTML / BODY
+   ====================================================== */
+html, body{
+  margin:0;
+  padding:0;
+  width: var(--page-w);
+  height: var(--page-h);
+  overflow:hidden;
+  background:transparent;
+}
+
+body{
+  font-family: var(--font-main);
+  color:#000;
+}
+
+/* ======================================================
+   PAGE
+   ====================================================== */
+.page{
+  width: var(--page-w);
+  height: var(--page-h);
+  position:relative;
+
+  background-image: var(--bg-img);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* ======================================================
+   AS OF DATE / TIME
+   ====================================================== */
+.asof{
+  position:absolute;
+  top: var(--y-asof);
+  left:0;
+  width:100%;
+
+  display:flex;
+  justify-content:center;
+  gap: var(--asof-gap);
+
+  font-size: var(--asof-font-size);
+  font-weight:500;
+  color:#222;
+  white-space:nowrap;
+}
+
+.asof-line{
+  line-height:1.2;
+}
+
+#asofDate{
+  margin-left:20px;
+}
+
+/* ======================================================
+   PRICE VALUES
+   ====================================================== */
+.value{
+  position:absolute;
+  transform: translate(-50%, -50%);
+  font-size:66px;
+  font-weight:500;
+  line-height:1;
+  min-width:320px;
+  text-align:center;
+  pointer-events:none;
+}
+
+#buy       { left: var(--x-buy);  top: var(--y-row1); }
+#buy_orn   { left: var(--x-sell); top: var(--y-row1); }
+#sell      { left: var(--x-buy);  top: var(--y-row2); }
+#sell_orn  { left: var(--x-sell); top: var(--y-row2); }
+
+/* ======================================================
+   DELTA CHANGE
+   ====================================================== */
+.delta-wrap{
+  position:absolute;
+  top: var(--y-delta);
+  left:0;
+  width:100%;
+  pointer-events:none;
+}
+
+.delta-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  align-items:center;
+  width:100%;
+  padding:0 140px;
+  box-sizing:border-box;
+}
+
+.delta-item{
+  height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+
+  /* 👇 เลื่อนซ้าย/ขวาแบบ pixel */
+  transform: translateX(var(--x-delta, 0px));
+}
+
+
+.delta-icon-wrap{
+  position:relative;
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+}
+
+.delta-icon{
+  position:absolute;
+  inset:0;
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  display:none;
+}
+
+.delta-num{
+  font-size:72px;
+  font-weight:500;
+  line-height:1;
+  min-width:110px;
+  text-align:left;
+  color:#000;
+}
+
+/* ======================================================
+   HELPERS
+   ====================================================== */
+.is-hidden{ display:none !important; }
+.is-shown { display:block !important; }
